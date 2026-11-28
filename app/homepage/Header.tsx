@@ -82,9 +82,11 @@ const Header: React.FC = () => {
         </div>
 
         <div
-          className={`md:hidden fixed inset-x-0 top-[72px] bottom-0 bg-[#f5f4ed] transition-opacity duration-200 ${
-            open ? "opacity-100" : "pointer-events-none opacity-0"
+          className={`md:hidden fixed inset-x-0 top-[72px] bottom-0 bg-[#f5f4ed] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            open ? "opacity-100 translate-y-0" : "pointer-events-none -translate-y-2 opacity-0"
           }`}
+          aria-hidden={!open}
+          inert={!open}
         >
           <nav className="flex flex-col gap-1 px-6 pt-6">
             {links.map((l) => (

@@ -110,8 +110,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={siteFontVars}>
+    <html lang="en" className={siteFontVars} suppressHydrationWarning>
       <body className="antialiased">
+        {/* Runs before first paint: lets scroll-reveal CSS hide content only when JS is available. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.setAttribute('data-motion','')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteSchema)} />
         {children}
         <Toast />

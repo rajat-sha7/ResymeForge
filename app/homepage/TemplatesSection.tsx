@@ -1,11 +1,14 @@
 "use client";
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { TemplateType } from "../types/resume";
-import ResumeNameModal from "../components/ResumeNameModal";
 import Reveal from "./Reveal";
 import ScaledResume from "./ScaledResume";
 import { sampleResume } from "./sampleResume";
 import { Eyebrow } from "./ui";
+
+// Only needed after a click: keep it (and the resume store it pulls in) out of the homepage bundle.
+const ResumeNameModal = dynamic(() => import("../components/ResumeNameModal"), { ssr: false });
 
 const templates: { id: TemplateType; name: string; body: string }[] = [
   { id: "software", name: "Software", body: "Skills grouped by type, with room for projects and links to GitHub and a portfolio." },
@@ -54,7 +57,11 @@ const TemplatesSection: React.FC = () => {
                         className={`h-2 w-2 rounded-full bg-[#c1441a] transition-opacity ${selected ? "opacity-100" : "opacity-0"}`}
                       />
                     </span>
-                    {selected && <span className="mt-2 block max-w-[460px] text-[16px] leading-[1.45] text-[#606060]">{t.body}</span>}
+                    <span className="home-expand" data-open={selected}>
+                      <span className="block">
+                        <span className="block max-w-[460px] pt-2 text-[16px] leading-[1.45] text-[#606060]">{t.body}</span>
+                      </span>
+                    </span>
                   </button>
                 );
               })}

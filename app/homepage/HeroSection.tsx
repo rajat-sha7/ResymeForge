@@ -10,7 +10,7 @@ const sections = ["Contact", "Summary", "Experience", "Skills", "Projects", "Edu
 const HeroSection: React.FC = () => (
   <section className="relative overflow-hidden bg-[#f5f4ed] pt-20 sm:pt-32">
     <div className="mx-auto max-w-[1328px] px-4 sm:px-8 text-center">
-      <Reveal>
+      <Reveal onLoad>
         <h1 className="home-serif mx-auto max-w-[1100px] text-[52px] leading-[0.98] sm:text-[84px] lg:text-[104px] tracking-[-0.04em] text-[#151b26]">
           Write a resume that makes it to a person
         </h1>
@@ -19,7 +19,7 @@ const HeroSection: React.FC = () => (
           trip on as you write.
         </p>
       </Reveal>
-      <Reveal delay={100}>
+      <Reveal onLoad delay={120}>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
           <PrimaryButton href="/builder">Build my resume</PrimaryButton>
           <TextLink section="templates">See the templates</TextLink>
@@ -28,7 +28,7 @@ const HeroSection: React.FC = () => (
     </div>
 
     {/* Product window */}
-    <Reveal delay={200} className="relative mx-auto mt-16 sm:mt-24 max-w-[1120px] px-4 sm:px-8">
+    <Reveal onLoad delay={240} className="relative mx-auto mt-16 sm:mt-24 max-w-[1120px] px-4 sm:px-8">
       <div className="rounded-t-[14px] border border-b-0 border-[#d9d4c7] bg-[#fbfaf6] p-2 sm:p-3 pb-0 sm:pb-0 shadow-[0_-20px_60px_-30px_rgba(21,27,38,0.25)]">
         <div className="flex items-center gap-2 px-2 pb-3 pt-1">
           <span className="h-3 w-3 rounded-full bg-[#d9d4c7]" />

@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { ResumeData, TemplateType } from "../types/resume";
 import SoftwareTemplate from "../templates/SoftwareTemplate";
 import ManagementTemplate from "../templates/ManagementTemplate";
@@ -32,13 +32,22 @@ interface Props {
 /** Renders a real resume template at page size and scales it to fit its container. */
 const ScaledResume: React.FC<Props> = ({ template, data, crop = 1, className = "" }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0);
+  const pageRef = useRef<HTMLDivElement>(null);
   const Template = templates[template];
 
-  useEffect(() => {
+  // Measure before paint so the page never flashes at the wrong size, and write the transform
+  // straight to the DOM so resizing doesn't re-render the whole resume template.
+  useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / PAGE_W));
+    const page = pageRef.current;
+    if (!el || !page) return;
+    const apply = (width: number) => {
+      if (!width) return;
+      page.style.transform = `scale(${width / PAGE_W})`;
+      page.style.visibility = "visible";
+    };
+    apply(el.clientWidth);
+    const ro = new ResizeObserver(([entry]) => apply(entry.contentRect.width));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -49,11 +58,12 @@ const ScaledResume: React.FC<Props> = ({ template, data, crop = 1, className = "
       aria-hidden
       inert
       className={`relative overflow-hidden bg-white select-none ${className}`}
-      style={{ aspectRatio: `${PAGE_W} / ${PAGE_H * crop}` }}
+      style={{ aspectRatio: `${PAGE_W} / ${PAGE_H * crop}`, contain: "layout paint" }}
     >
       <div
-        className="absolute left-0 top-0 origin-top-left transition-opacity duration-300 [&>div]:!shadow-none [&>div]:!rounded-none"
-        style={{ width: PAGE_W, transform: `scale(${scale})`, opacity: scale ? 1 : 0 }}
+        ref={pageRef}
+        className="absolute left-0 top-0 origin-top-left [&>div]:!shadow-none [&>div]:!rounded-none"
+        style={{ width: PAGE_W, visibility: "hidden" }}
       >
         <Template data={data} />
       </div>
