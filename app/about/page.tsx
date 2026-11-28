@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
 import Header from "../homepage/Header";
 import Footer from "../homepage/Footer";
 import Reveal from "../homepage/Reveal";
@@ -6,10 +7,12 @@ import ScaledResume from "../homepage/ScaledResume";
 import { sampleResume } from "../homepage/sampleResume";
 import { CTABand, Eyebrow, CursorTag } from "../homepage/ui";
 
-export const metadata: Metadata = {
-  title: "About – ResumeForge",
-  description: "Why ResumeForge exists, what it does, and how it handles your data.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About",
+  description:
+    "Why ResumeForge exists, what it does, and how it handles your data.",
+  path: "/about",
+});
 
 const principles = [
   {

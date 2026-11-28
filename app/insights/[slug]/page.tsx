@@ -7,6 +7,7 @@ import Header from "../../homepage/Header";
 import Footer from "../../homepage/Footer";
 import { CTABand, Eyebrow } from "../../homepage/ui";
 import ShareButton from "./ShareButton";
+import { SITE_NAME, ORGANIZATION_ID, WEBSITE_ID, absoluteUrl, jsonLd, pageMetadata, OG_IMAGE } from "../../lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = getInsightBySlug((await params).slug);
-  return post ? { title: `${post.title} – ResumeForge`, description: post.excerpt } : { title: "Article not found – ResumeForge" };
+  if (!post) return { title: "Article not found", robots: { index: false } };
+  return pageMetadata({
+    title: post.title,
+    description: post.excerpt,
+    path: `/insights/${post.slug}`,
+    type: "article",
+    publishedTime: post.date,
+    modifiedTime: post.date,
+    tags: post.tags,
+  });
 }
 
 const formatDate = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
@@ -32,8 +42,43 @@ export default async function InsightPost({ params }: Params) {
     .filter((p, i, arr) => arr.findIndex((x) => x.slug === p.slug) === i)
     .slice(0, 3);
 
+  const url = absoluteUrl(`/insights/${post.slug}`);
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: post.title,
+        description: post.excerpt,
+        url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        image: absoluteUrl(OG_IMAGE),
+        datePublished: post.date,
+        dateModified: post.date,
+        inLanguage: "en-US",
+        articleSection: post.category,
+        keywords: post.tags.join(", "),
+        wordCount: post.content.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length,
+        timeRequired: `PT${post.readTime}M`,
+        author: { "@id": ORGANIZATION_ID, "@type": "Organization", name: SITE_NAME },
+        publisher: { "@id": ORGANIZATION_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Insights", item: absoluteUrl("/insights") },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="home-sans min-h-screen bg-[#f5f4ed] text-[#151b26] overflow-x-clip">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Header />
 
       {/* Title */}
