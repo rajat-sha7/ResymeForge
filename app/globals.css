@@ -306,3 +306,7 @@ html[data-motion] .reveal:not(.is-visible) {
   .reveal-load, .home-drift, .home-drift-slow, .home-caret, .home-fade { animation: none; }
   .home-expand { transition: none; }
 }
+
+/* Horizontal scrollers that should swipe without a visible scrollbar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

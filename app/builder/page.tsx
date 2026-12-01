@@ -26,6 +26,14 @@ function BuilderPage() {
   const [activeView, setActiveView] = useState<'editor' | 'preview' | 'split'>('editor');
   const [isToolboxOpen, setIsToolboxOpen] = useState(false);
   const [isToolboxSidebarOpen, setIsToolboxSidebarOpen] = useState(true);
+
+  // Close the mobile toolbox drawer on Escape.
+  useEffect(() => {
+    if (!isToolboxOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsToolboxOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isToolboxOpen]);
   const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false);
   const [isATSModalOpen, setIsATSModalOpen] = useState(false);
   const [showJDInModal, setShowJDInModal] = useState(false);
@@ -221,7 +229,7 @@ function BuilderPage() {
           {validationReport && (
             <button
               onClick={() => setIsValidationModalOpen(true)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-medium shadow-xs hover:shadow-md transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 ${
+              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-medium shadow-xs hover:shadow-md transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 ${
                 validationReport.hasErrors
                   ? 'bg-red-500 hover:bg-red-600 text-white focus:ring-red-300 ring-2 ring-red-200 animate-pulse'
                   : validationReport.hasWarnings
@@ -255,7 +263,7 @@ function BuilderPage() {
           {atsScore && (
             <button
               onClick={() => setIsATSModalOpen(true)}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-linear-to-r from-purple-600 to-purple-500 text-white text-sm font-medium shadow-xs hover:shadow-md transition-transform transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-purple-300"
+              className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-full bg-linear-to-r from-purple-600 to-purple-500 text-white text-sm font-medium shadow-xs hover:shadow-md transition-transform transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-purple-300"
               aria-label={`ATS score ${atsScore.overall}`}
               title={`ATS: ${atsScore.overall}`}
             >
@@ -271,7 +279,7 @@ function BuilderPage() {
           {/* Preview Button */}
           <button
             onClick={() => setIsPreviewModalOpen(true)}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-linear-to-r from-green-500 to-green-400 text-white text-sm font-medium shadow-xs hover:shadow-md transition-transform transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-green-300"
+            className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-full bg-linear-to-r from-green-500 to-green-400 text-white text-sm font-medium shadow-xs hover:shadow-md transition-transform transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-green-300"
             aria-label="Preview resume"
             title="Preview"
           >
@@ -284,7 +292,8 @@ function BuilderPage() {
 
           <Link
             href="/toolbox"
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-linear-to-r from-blue-600 to-blue-500 text-white text-sm font-medium shadow-xs hover:shadow-md transition-transform transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-blue-300"
+            aria-label="Dashboard"
+            className="inline-flex items-center gap-2 p-2.5 sm:px-3 sm:py-2 rounded-full bg-linear-to-r from-blue-600 to-blue-500 text-white text-sm font-medium shadow-xs hover:shadow-md transition-transform transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-blue-300"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
               <rect x="3" y="3" width="7" height="7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -297,28 +306,40 @@ function BuilderPage() {
         </div>
       </header>
 
-      {/* Toolbox Modal */}
-      {isToolboxOpen && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 flex items-center justify-center p-6">
-          <div className="max-w-md w-full mx-auto transform transition-all duration-200">
-            <div className="bg-white rounded-lg shadow-2xl overflow-hidden">
-              <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-xs p-4 border-b border-gray-200 flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-gray-900">Resume Toolbox</h2>
-                <button
-                  onClick={() => setIsToolboxOpen(false)}
-                  className="p-1 text-gray-600 hover:text-gray-800 transition-colors"
-                  aria-label="Close toolbox"
-                >
-                  ✕
-                </button>
-              </div>
-              <div className="p-4 max-h-[80vh] overflow-auto">
-                <ToolboxPanel width={400} hideHeader />
-              </div>
-            </div>
+      {/* Toolbox drawer (mobile) */}
+      <div
+        className={`md:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
+          isToolboxOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        aria-hidden={!isToolboxOpen}
+        inert={!isToolboxOpen}
+      >
+        <div className="absolute inset-0 bg-black/40" onClick={() => setIsToolboxOpen(false)} />
+        <aside
+          role="dialog"
+          aria-modal="true"
+          aria-label="Resume toolbox"
+          className={`absolute inset-y-0 left-0 flex w-[86vw] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isToolboxOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          <div className="flex h-14 shrink-0 items-center justify-between border-b border-gray-200 pl-4 pr-2">
+            <h2 className="text-base font-semibold text-gray-900">Resume Toolbox</h2>
+            <button
+              onClick={() => setIsToolboxOpen(false)}
+              className="grid h-10 w-10 place-items-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-800 transition-colors"
+              aria-label="Close toolbox"
+            >
+              <svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+                <path d="M5 5l12 12M17 5L5 17" />
+              </svg>
+            </button>
           </div>
-        </div>
-      )}
+          <div className="min-h-0 flex-1 pb-[env(safe-area-inset-bottom)]">
+            <ToolboxPanel hideHeader />
+          </div>
+        </aside>
+      </div>
 
       {/* Main Content */}
       <div className="flex flex-1 overflow-hidden relative min-h-0">
@@ -395,14 +416,14 @@ function BuilderPage() {
 
         {/* Mobile bottom controls */}
         <div
-          className="md:hidden fixed bottom-4 left-1/2 transform -translate-x-1/2 z-40 bg-white rounded-xl px-2 py-1 flex items-center gap-2 shadow-md border border-gray-200"
+          className="md:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 transform -translate-x-1/2 z-40 bg-white rounded-2xl p-1.5 flex items-center gap-2 shadow-md border border-gray-200"
           role="toolbar"
           aria-label="Mobile controls"
         >
           {/* Validation Pill */}
           <button
             onClick={() => setIsValidationModalOpen(true)}
-            className="relative h-8 w-8 flex items-center justify-center rounded-md text-gray-600 hover:bg-gray-100/60 transition-colors focus:outline-none focus:ring-2 focus:ring-red-200"
+            className="relative h-10 w-10 flex items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100/60 transition-colors focus:outline-none focus:ring-2 focus:ring-red-200"
             aria-label="Validation check"
             title="Validation check"
           >
@@ -417,7 +438,7 @@ function BuilderPage() {
           {/* Preview */}
           <button
             onClick={() => setIsPreviewModalOpen(true)}
-            className="h-8 w-8 flex items-center justify-center rounded-md text-gray-600 hover:bg-gray-100/60 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300"
+            className="h-10 w-10 flex items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100/60 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300"
             aria-label="Preview resume"
             title="Preview"
           >
@@ -427,7 +448,7 @@ function BuilderPage() {
           {/* ATS */}
           <button
             onClick={() => setIsATSModalOpen(true)}
-            className="relative h-8 w-8 flex items-center justify-center rounded-md text-gray-600 hover:bg-gray-100/60 transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-200"
+            className="relative h-10 w-10 flex items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100/60 transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-200"
             aria-label="Show ATS score"
             title={atsScore ? `ATS Score ${atsScore.overall}` : 'ATS Score'}
           >
@@ -442,7 +463,7 @@ function BuilderPage() {
           {/* Toolbox */}
           <button
             onClick={() => setIsToolboxOpen(true)}
-            className="h-9 w-9 flex items-center justify-center rounded-full bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-xs hover:shadow-md transition-transform transform hover:-translate-y-0.5 duration-150 focus:outline-none focus:ring-2 focus:ring-blue-300"
+            className="h-10 w-10 flex items-center justify-center rounded-full bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-xs hover:shadow-md transition-transform transform hover:-translate-y-0.5 duration-150 focus:outline-none focus:ring-2 focus:ring-blue-300"
             aria-label="Open toolbox"
             title="Toolbox"
           >

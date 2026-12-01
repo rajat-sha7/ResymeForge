@@ -280,25 +280,25 @@ function ToolboxDashboard() {
       <Header />
 
       {/* Main Workspace Body */}
-      <div className="flex-1 max-w-[1328px] w-full mx-auto px-4 sm:px-8 py-10 sm:py-16">
+      <div className="flex-1 max-w-[1328px] w-full mx-auto px-4 sm:px-8 py-8 sm:py-16">
         {/* Workspace Hero Section */}
-        <section className="mb-10 sm:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#e3dacc] pb-8">
+        <section className="mb-8 sm:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#e3dacc] pb-6 sm:pb-8">
           <div>
             <p className="home-mono text-[13px] sm:text-[14px] uppercase tracking-[0.06em] text-[#c1441a]">
               Resume Workspace
             </p>
-            <h1 className="home-serif mt-3 text-[44px] sm:text-[68px] lg:text-[78px] leading-[0.98] tracking-[-0.04em] text-[#151b26]">
+            <h1 className="home-serif mt-3 text-[40px] sm:text-[68px] lg:text-[78px] leading-[0.98] tracking-[-0.04em] text-[#151b26]">
               Your Resumes
             </h1>
-            <p className="mt-4 max-w-[680px] text-[18px] sm:text-[22px] leading-[1.35] tracking-[-0.015em] text-[#606060]">
+            <p className="mt-3 sm:mt-4 max-w-[680px] text-[16px] sm:text-[22px] leading-[1.35] tracking-[-0.015em] text-[#606060]">
               Manage your drafts, track real-time ATS scores, organize with tags, and pick from six layouts built for different career fields.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
             <Link
               href="/builder"
-              className="inline-flex h-12 sm:h-13 items-center gap-2 rounded-full border border-[#151b26] bg-transparent px-5 sm:px-6 text-[15px] sm:text-[16px] font-medium text-[#151b26] hover:bg-[#151b26]/5 transition-colors"
+              className="inline-flex h-12 sm:h-13 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#151b26] bg-transparent px-4 sm:px-6 text-[15px] sm:text-[16px] font-medium text-[#151b26] hover:bg-[#151b26]/5 transition-colors"
             >
               <HiPencilSquare className="w-4 h-4" />
               <span>Open Builder</span>
@@ -309,41 +309,42 @@ function ToolboxDashboard() {
                 setNewResumeName('');
                 setShowCreateModal(true);
               }}
-              className="inline-flex h-12 sm:h-13 items-center gap-2 rounded-full bg-[#c1441a] px-6 text-[15px] sm:text-[16px] font-medium text-white shadow-[0_10px_28px_-8px_rgba(193,68,26,0.45)] hover:bg-[#a9390f] transition-all"
+              className="inline-flex h-12 sm:h-13 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#c1441a] px-4 sm:px-6 text-[15px] sm:text-[16px] font-medium text-white shadow-[0_10px_28px_-8px_rgba(193,68,26,0.45)] hover:bg-[#a9390f] transition-all"
             >
               <HiPlus className="w-4 h-4 stroke-2" />
-              <span>Create Resume</span>
+              <span className="sm:hidden">New resume</span>
+              <span className="hidden sm:inline">Create Resume</span>
             </button>
           </div>
         </section>
 
         {/* 4 Metric Stats Cards in Homepage Editorial Style */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-8 sm:mb-10">
           {/* Card 1: Total Resumes */}
-          <div className="rounded-[14px] border border-[#e3dacc] bg-[#fbfaf6] p-5 sm:p-6 transition-all hover:bg-white hover:border-[#151b26]/30">
-            <span className="home-mono text-[12px] uppercase tracking-[0.06em] text-[#606060]">
+          <div className="rounded-[14px] border border-[#e3dacc] bg-[#fbfaf6] px-4 py-3.5 sm:p-6 transition-all hover:bg-white hover:border-[#151b26]/30">
+            <span className="home-mono text-[11px] sm:text-[12px] uppercase tracking-[0.06em] text-[#606060]">
               Saved Drafts
             </span>
-            <p className="home-serif text-[38px] sm:text-[46px] leading-none text-[#151b26] mt-3">
+            <p className="home-serif text-[28px] sm:text-[46px] leading-none text-[#151b26] mt-2 sm:mt-3">
               {resumeList.length}
             </p>
-            <p className="text-[13px] text-[#8a877f] mt-2">
+            <p className="max-sm:hidden text-[13px] leading-snug text-[#8a877f] mt-2">
               {resumeList.length === 1 ? '1 active draft stored' : `${resumeList.length} drafts stored in session`}
             </p>
           </div>
 
           {/* Card 2: Average ATS Readiness */}
-          <div className="rounded-[14px] border border-[#e3dacc] bg-[#fbfaf6] p-5 sm:p-6 transition-all hover:bg-white hover:border-[#151b26]/30">
-            <span className="home-mono text-[12px] uppercase tracking-[0.06em] text-[#606060]">
+          <div className="rounded-[14px] border border-[#e3dacc] bg-[#fbfaf6] px-4 py-3.5 sm:p-6 transition-all hover:bg-white hover:border-[#151b26]/30">
+            <span className="home-mono text-[11px] sm:text-[12px] uppercase tracking-[0.06em] text-[#606060]">
               ATS Readiness
             </span>
-            <div className="flex items-baseline gap-1 mt-3">
-              <span className="home-serif text-[38px] sm:text-[46px] leading-none text-[#151b26]">
+            <div className="flex items-baseline gap-1 mt-2 sm:mt-3">
+              <span className="home-serif text-[28px] sm:text-[46px] leading-none text-[#151b26]">
                 {resumeList.length > 0 ? avgATS : '--'}
               </span>
-              {resumeList.length > 0 && <span className="home-mono text-[16px] text-[#8a877f]">/100</span>}
+              {resumeList.length > 0 && <span className="home-mono text-[14px] sm:text-[16px] text-[#8a877f]">/100</span>}
             </div>
-            <p className="text-[13px] text-[#8a877f] mt-2">
+            <p className="max-sm:hidden text-[13px] leading-snug text-[#8a877f] mt-2">
               {resumeList.length === 0
                 ? 'Create a resume to score'
                 : avgATS >= 80
@@ -355,42 +356,42 @@ function ToolboxDashboard() {
           </div>
 
           {/* Card 3: Templates Active */}
-          <div className="rounded-[14px] border border-[#e3dacc] bg-[#fbfaf6] p-5 sm:p-6 transition-all hover:bg-white hover:border-[#151b26]/30">
-            <span className="home-mono text-[12px] uppercase tracking-[0.06em] text-[#606060]">
+          <div className="rounded-[14px] border border-[#e3dacc] bg-[#fbfaf6] px-4 py-3.5 sm:p-6 transition-all hover:bg-white hover:border-[#151b26]/30">
+            <span className="home-mono text-[11px] sm:text-[12px] uppercase tracking-[0.06em] text-[#606060]">
               Active Layouts
             </span>
-            <div className="flex items-baseline gap-1 mt-3">
-              <span className="home-serif text-[38px] sm:text-[46px] leading-none text-[#151b26]">
+            <div className="flex items-baseline gap-1 mt-2 sm:mt-3">
+              <span className="home-serif text-[28px] sm:text-[46px] leading-none text-[#151b26]">
                 {new Set(resumeList.map((r) => r.template)).size}
               </span>
-              <span className="home-mono text-[16px] text-[#8a877f]">/6</span>
+              <span className="home-mono text-[14px] sm:text-[16px] text-[#8a877f]">/6</span>
             </div>
-            <p className="text-[13px] text-[#8a877f] mt-2">Role-calibrated formats</p>
+            <p className="max-sm:hidden text-[13px] leading-snug text-[#8a877f] mt-2">Role-calibrated formats</p>
           </div>
 
           {/* Card 4: Tags Used */}
-          <div className="rounded-[14px] border border-[#e3dacc] bg-[#fbfaf6] p-5 sm:p-6 transition-all hover:bg-white hover:border-[#151b26]/30">
-            <span className="home-mono text-[12px] uppercase tracking-[0.06em] text-[#606060]">
+          <div className="rounded-[14px] border border-[#e3dacc] bg-[#fbfaf6] px-4 py-3.5 sm:p-6 transition-all hover:bg-white hover:border-[#151b26]/30">
+            <span className="home-mono text-[11px] sm:text-[12px] uppercase tracking-[0.06em] text-[#606060]">
               Custom Tags
             </span>
-            <p className="home-serif text-[38px] sm:text-[46px] leading-none text-[#151b26] mt-3">
+            <p className="home-serif text-[28px] sm:text-[46px] leading-none text-[#151b26] mt-2 sm:mt-3">
               {allTags.length}
             </p>
-            <p className="text-[13px] text-[#8a877f] mt-2 truncate">
+            <p className="max-sm:hidden text-[13px] leading-snug text-[#8a877f] mt-2">
               {allTags.length > 0 ? `${allTags.length} categories applied` : 'Categorize target roles'}
             </p>
           </div>
         </div>
 
         {/* Search, Filter & Sort Controls */}
-        <div className="rounded-[14px] border border-[#e3dacc] bg-[#fbfaf6] p-4 sm:p-5 mb-8">
+        <div className="rounded-[14px] border border-[#e3dacc] bg-[#fbfaf6] p-3 sm:p-5 mb-6 sm:mb-8">
           <div className="flex flex-col lg:flex-row lg:items-center gap-3 sm:gap-4">
             {/* Search Input */}
-            <div className="relative flex-1 min-w-[200px]">
+            <div className="relative flex-1 min-w-0 lg:min-w-[200px]">
               <HiMagnifyingGlass className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8a877f] pointer-events-none" />
               <input
                 type="text"
-                placeholder="Search resumes by title, candidate name, or email..."
+                placeholder="Search by title, name, or email"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-9 py-2.5 text-[15px] bg-white border border-[#e3dacc] rounded-full focus:outline-none focus:border-[#151b26] text-[#151b26] transition-all placeholder:text-[#8a877f]"
@@ -407,13 +408,13 @@ function ToolboxDashboard() {
             </div>
 
             {/* Filter Dropdowns & Sort */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
               {/* Template Select */}
-              <div className="relative">
+              <div className="relative min-w-0">
                 <select
                   value={filterTemplate}
                   onChange={(e) => setFilterTemplate(e.target.value as TemplateType | 'all')}
-                  className="px-4 py-2.5 pr-8 text-[14px] font-medium bg-white border border-[#e3dacc] rounded-full focus:outline-none focus:border-[#151b26] text-[#151b26] cursor-pointer appearance-none"
+                  className="w-full truncate px-4 py-2.5 pr-8 text-[14px] font-medium bg-white border border-[#e3dacc] rounded-full focus:outline-none focus:border-[#151b26] text-[#151b26] cursor-pointer appearance-none"
                 >
                   <option value="all">All Templates</option>
                   {Object.entries(TEMPLATE_INFO).map(([key, info]) => (
@@ -429,11 +430,11 @@ function ToolboxDashboard() {
 
               {/* Tag Select */}
               {allTags.length > 0 && (
-                <div className="relative">
+                <div className="relative min-w-0">
                   <select
                     value={filterTag}
                     onChange={(e) => setFilterTag(e.target.value)}
-                    className="px-4 py-2.5 pr-8 text-[14px] font-medium bg-white border border-[#e3dacc] rounded-full focus:outline-none focus:border-[#151b26] text-[#151b26] cursor-pointer appearance-none"
+                    className="w-full truncate px-4 py-2.5 pr-8 text-[14px] font-medium bg-white border border-[#e3dacc] rounded-full focus:outline-none focus:border-[#151b26] text-[#151b26] cursor-pointer appearance-none"
                   >
                     <option value="all">All Tags ({allTags.length})</option>
                     {allTags.map((tag) => (
@@ -449,15 +450,15 @@ function ToolboxDashboard() {
               )}
 
               {/* Sort By Select */}
-              <div className="relative">
+              <div className="relative min-w-0">
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as 'updated' | 'score' | 'title')}
-                  className="px-4 py-2.5 pr-8 text-[14px] font-medium bg-white border border-[#e3dacc] rounded-full focus:outline-none focus:border-[#151b26] text-[#151b26] cursor-pointer appearance-none"
+                  className="w-full truncate px-4 py-2.5 pr-8 text-[14px] font-medium bg-white border border-[#e3dacc] rounded-full focus:outline-none focus:border-[#151b26] text-[#151b26] cursor-pointer appearance-none"
                 >
-                  <option value="updated">Recently Updated</option>
-                  <option value="score">Highest ATS Score</option>
-                  <option value="title">Alphabetical (A-Z)</option>
+                  <option value="updated">Last updated</option>
+                  <option value="score">ATS score</option>
+                  <option value="title">Name (A–Z)</option>
                 </select>
                 <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#8a877f] text-xs">
                   ▼
@@ -468,7 +469,7 @@ function ToolboxDashboard() {
               {hasActiveFilters && (
                 <button
                   onClick={resetFilters}
-                  className="inline-flex items-center gap-1 px-3 py-2 text-[13px] font-medium text-[#c1441a] bg-[#c1441a]/10 border border-[#c1441a]/30 rounded-full hover:bg-[#c1441a]/15 transition-colors"
+                  className="inline-flex items-center justify-center gap-1 px-3 py-2.5 sm:py-2 text-[13px] font-medium text-[#c1441a] bg-[#c1441a]/10 border border-[#c1441a]/30 rounded-full hover:bg-[#c1441a]/15 transition-colors"
                 >
                   <HiXMark className="w-3.5 h-3.5" />
                   <span>Reset</span>
@@ -476,7 +477,7 @@ function ToolboxDashboard() {
               )}
 
               {/* Counter */}
-              <span className="home-mono ml-auto text-[13px] text-[#606060] px-3.5 py-1.5 rounded-full bg-white border border-[#e3dacc]">
+              <span className="home-mono col-span-2 text-center sm:ml-auto text-[13px] text-[#606060] sm:px-3.5 sm:py-1.5 sm:rounded-full sm:bg-white sm:border sm:border-[#e3dacc]">
                 {filteredResumes.length} of {resumeList.length} resume{resumeList.length !== 1 ? 's' : ''}
               </span>
             </div>
@@ -484,7 +485,7 @@ function ToolboxDashboard() {
         </div>
 
         {/* Resumes Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-12 sm:mb-16">
           {filteredResumes.map((resume) => {
             const tInfo =
               TEMPLATE_INFO[resume.template as TemplateType] || TEMPLATE_INFO.software;
@@ -497,19 +498,19 @@ function ToolboxDashboard() {
             return (
               <div
                 key={resume.id}
-                className={`resume-card group rounded-[16px] border bg-[#fbfaf6] p-6 transition-all duration-200 flex flex-col justify-between hover:bg-white hover:border-[#151b26]/40 hover:shadow-[0_12px_36px_-12px_rgba(21,27,38,0.12)] ${
+                className={`resume-card group rounded-[16px] border bg-[#fbfaf6] p-4 sm:p-6 transition-all duration-200 flex flex-col justify-between hover:bg-white hover:border-[#151b26]/40 hover:shadow-[0_12px_36px_-12px_rgba(21,27,38,0.12)] ${
                   isActive ? 'border-[#151b26] ring-2 ring-[#151b26]/20' : 'border-[#e3dacc]'
                 }`}
               >
                 <div>
                   {/* Card Header */}
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="home-mono text-[12px] uppercase tracking-[0.05em] px-3 py-1 rounded-full bg-white border border-[#e3dacc] text-[#151b26] font-medium flex items-center gap-1.5">
+                  <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+                    <span className="home-mono text-[11px] sm:text-[12px] uppercase tracking-[0.05em] px-2.5 sm:px-3 py-1 rounded-full bg-white border border-[#e3dacc] text-[#151b26] font-medium flex items-center gap-1.5">
                       <span>{tInfo.icon}</span>
                       <span>{tInfo.name}</span>
                     </span>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                       {isActive && (
                         <span className="home-mono text-[11px] uppercase tracking-[0.06em] px-2.5 py-0.5 rounded-full bg-[#151b26] text-white">
                           Active
@@ -525,7 +526,7 @@ function ToolboxDashboard() {
                   </div>
 
                   {/* Title & Rename */}
-                  <div className="mb-4">
+                  <div className="mb-3 sm:mb-4">
                     {isRenaming ? (
                       <div className="flex items-center gap-1">
                         <input
@@ -550,7 +551,7 @@ function ToolboxDashboard() {
                     ) : (
                       <div className="flex items-center gap-2 group/title">
                         <h3
-                          className="home-serif text-[22px] sm:text-[24px] font-medium text-[#151b26] tracking-[-0.02em] truncate cursor-pointer hover:text-[#c1441a] transition-colors"
+                          className="home-serif min-w-0 text-[21px] sm:text-[24px] leading-tight font-medium text-[#151b26] tracking-[-0.02em] line-clamp-2 sm:line-clamp-1 break-words cursor-pointer hover:text-[#c1441a] transition-colors"
                           title="Click to rename"
                           onClick={() => handleStartRename(resume.id, resume.title)}
                         >
@@ -558,7 +559,7 @@ function ToolboxDashboard() {
                         </h3>
                         <button
                           onClick={() => handleStartRename(resume.id, resume.title)}
-                          className="opacity-0 group-hover/title:opacity-100 text-[#8a877f] hover:text-[#151b26] transition-opacity p-0.5"
+                          className="max-sm:hidden opacity-0 group-hover/title:opacity-100 text-[#8a877f] hover:text-[#151b26] transition-opacity p-0.5"
                           title="Rename"
                         >
                           <HiPencil className="w-4 h-4" />
@@ -568,15 +569,15 @@ function ToolboxDashboard() {
                   </div>
 
                   {/* Candidate Details Snippet */}
-                  <div className="space-y-1.5 text-[13px] text-[#606060] mb-4 bg-white p-3.5 rounded-[10px] border border-[#efece4]">
-                    <div className="flex items-center gap-2 truncate">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[#606060] mb-3 sm:mb-4 sm:block sm:space-y-1.5 sm:bg-white sm:p-3.5 sm:rounded-[10px] sm:border sm:border-[#efece4]">
+                    <div className="flex min-w-0 items-center gap-2 truncate">
                       <HiUser className="w-4 h-4 text-[#8a877f] shrink-0" />
                       <span className="truncate font-medium text-[#151b26]">
                         {resume.personalInfo?.name || 'No name entered'}
                       </span>
                     </div>
                     {resume.personalInfo?.email && (
-                      <div className="flex items-center gap-2 truncate">
+                      <div className="flex min-w-0 max-w-full items-center gap-2 truncate">
                         <HiEnvelope className="w-4 h-4 text-[#8a877f] shrink-0" />
                         <span className="truncate">{resume.personalInfo.email}</span>
                       </div>
@@ -595,7 +596,7 @@ function ToolboxDashboard() {
                   </div>
 
                   {/* ATS Score Visual Progress Meter */}
-                  <div className="mb-4">
+                  <div className="mb-3 sm:mb-4">
                     <div className="flex items-center justify-between text-[13px] mb-1.5">
                       <span className="text-[#606060] font-normal">ATS Readiness</span>
                       <span className={`font-semibold ${atsMetrics.textColor}`}>
@@ -611,7 +612,7 @@ function ToolboxDashboard() {
                   </div>
 
                   {/* Tags Management */}
-                  <div className="mb-4">
+                  <div className="mb-3 sm:mb-4">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {(resume.tags || []).map((tag) => (
                         <span
@@ -621,7 +622,7 @@ function ToolboxDashboard() {
                           <span>{tag}</span>
                           <button
                             onClick={() => removeTag(resume.id, tag)}
-                            className="text-[#8a877f] hover:text-[#c1441a] transition-colors p-0.5"
+                            className="-mr-1 text-[#8a877f] hover:text-[#c1441a] transition-colors p-1"
                             title={`Remove ${tag}`}
                           >
                             <HiXMark className="w-3 h-3" />
@@ -641,7 +642,7 @@ function ToolboxDashboard() {
                               if (e.key === 'Enter') handleAddTagSubmit(resume.id);
                               if (e.key === 'Escape') setAddingTagToId(null);
                             }}
-                            className="text-[12px] outline-none w-20 text-[#151b26] bg-transparent"
+                            className="text-[16px] sm:text-[12px] outline-none w-24 sm:w-20 text-[#151b26] bg-transparent"
                             autoFocus
                           />
                           <button
@@ -665,7 +666,7 @@ function ToolboxDashboard() {
                             setAddingTagToId(resume.id);
                             setNewTagInput('');
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-0.5 text-[12px] font-medium text-[#606060] hover:text-[#151b26] bg-white border border-dashed border-[#e3dacc] hover:border-[#151b26] rounded-full transition-colors"
+                          className="inline-flex items-center gap-1 px-3 py-1 sm:px-2.5 sm:py-0.5 text-[12px] font-medium text-[#606060] hover:text-[#151b26] bg-white border border-dashed border-[#e3dacc] hover:border-[#151b26] rounded-full transition-colors"
                           title="Add a custom tag"
                         >
                           <HiPlus className="w-3 h-3" />
@@ -677,10 +678,10 @@ function ToolboxDashboard() {
                 </div>
 
                 {/* Card Action Footer */}
-                <div className="pt-4 border-t border-[#e3dacc] flex items-center justify-between gap-2">
+                <div className="pt-3 sm:pt-4 border-t border-[#e3dacc] flex items-center justify-between gap-2">
                   <button
                     onClick={() => handleEditResume(resume.id)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#151b26] px-4 py-2.5 text-[14px] font-medium text-white hover:bg-[#262e3d] transition-colors"
+                    className="flex-1 inline-flex h-10 sm:h-auto items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#151b26] px-4 sm:py-2.5 text-[14px] font-medium text-white hover:bg-[#262e3d] transition-colors"
                   >
                     <HiPencilSquare className="w-4 h-4" />
                     <span>Open in Editor</span>
@@ -689,24 +690,27 @@ function ToolboxDashboard() {
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => handleStartRename(resume.id, resume.title)}
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#e3dacc] bg-white text-[#151b26] hover:bg-[#efece4] transition-colors"
+                      className="inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#e3dacc] bg-white text-[#151b26] hover:bg-[#efece4] transition-colors"
                       title="Rename Resume"
+                      aria-label="Rename Resume"
                     >
                       <HiPencil className="w-4 h-4" />
                     </button>
 
                     <button
                       onClick={() => duplicateResume(resume.id)}
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#e3dacc] bg-white text-[#151b26] hover:bg-[#efece4] transition-colors"
+                      className="inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#e3dacc] bg-white text-[#151b26] hover:bg-[#efece4] transition-colors"
                       title="Duplicate Resume"
+                      aria-label="Duplicate Resume"
                     >
                       <HiDocumentDuplicate className="w-4 h-4" />
                     </button>
 
                     <button
                       onClick={() => setDeleteTarget({ id: resume.id, title: resume.title })}
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#c1441a]/30 bg-white text-[#c1441a] hover:bg-[#c1441a]/10 transition-colors"
+                      className="inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#c1441a]/30 bg-white text-[#c1441a] hover:bg-[#c1441a]/10 transition-colors"
                       title="Delete Resume"
+                      aria-label="Delete Resume"
                     >
                       <HiTrash className="w-4 h-4" />
                     </button>
@@ -718,14 +722,14 @@ function ToolboxDashboard() {
 
           {/* Empty State */}
           {filteredResumes.length === 0 && (
-            <div className="col-span-full flex flex-col items-center justify-center py-20 px-4 text-center bg-[#fbfaf6] rounded-[18px] border border-[#e3dacc]">
+            <div className="col-span-full flex flex-col items-center justify-center py-12 sm:py-20 px-4 text-center bg-[#fbfaf6] rounded-[18px] border border-[#e3dacc]">
               <div className="w-16 h-16 bg-white border border-[#e3dacc] text-[#151b26] rounded-full flex items-center justify-center mb-4 shadow-sm">
                 <HiOutlineDocumentText className="w-8 h-8" />
               </div>
-              <h3 className="home-serif text-[28px] text-[#151b26] mb-2">
+              <h3 className="home-serif text-[24px] sm:text-[28px] text-[#151b26] mb-2">
                 {resumeList.length === 0 ? 'No Resumes Created Yet' : 'No Resumes Match Filters'}
               </h3>
-              <p className="text-[17px] text-[#606060] mb-8 max-w-md">
+              <p className="text-[15px] sm:text-[17px] text-[#606060] mb-6 sm:mb-8 max-w-md">
                 {resumeList.length === 0
                   ? 'Get started by creating your first ATS-optimized resume. Choose from our specialized role templates.'
                   : 'Try clearing your search query or removing template and tag filters to view all your resumes.'}
@@ -752,26 +756,26 @@ function ToolboxDashboard() {
         </div>
 
         {/* Available Templates Section (matches homepage TemplatesSection.tsx) */}
-        <section className="mt-16 pt-12 border-t border-[#e3dacc]">
-          <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <section className="mt-10 pt-8 sm:mt-16 sm:pt-12 border-t border-[#e3dacc]">
+          <div className="mb-5 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <p className="home-mono text-[13px] uppercase tracking-[0.06em] text-[#c1441a]">
                 Role Formats
               </p>
-              <h2 className="home-serif text-[36px] sm:text-[48px] leading-[1.05] tracking-[-0.03em] text-[#151b26] mt-2">
+              <h2 className="home-serif text-[30px] sm:text-[48px] leading-[1.05] tracking-[-0.03em] text-[#151b26] mt-2">
                 Explore Resume Templates
               </h2>
-              <p className="mt-2 text-[17px] text-[#606060] max-w-[620px]">
+              <p className="mt-2 text-[15px] sm:text-[17px] text-[#606060] max-w-[620px]">
                 Every template is a single column of real text, so applicant tracking software can read it. What changes is the order of sections and what each one emphasizes.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
             {Object.entries(TEMPLATE_INFO).map(([key, info]) => (
               <div
                 key={key}
-                className="rounded-[16px] border border-[#e3dacc] bg-[#fbfaf6] p-6 hover:bg-white hover:border-[#151b26]/40 transition-all flex flex-col justify-between"
+                className="w-[80%] max-w-[320px] shrink-0 snap-start rounded-[16px] border border-[#e3dacc] bg-[#fbfaf6] p-5 sm:p-6 md:w-auto md:max-w-none hover:bg-white hover:border-[#151b26]/40 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -781,10 +785,10 @@ function ToolboxDashboard() {
                     </span>
                   </div>
 
-                  <h3 className="home-serif text-[24px] text-[#151b26] mb-2">{info.name}</h3>
-                  <p className="text-[15px] text-[#606060] leading-relaxed mb-4">{info.body}</p>
+                  <h3 className="home-serif text-[22px] sm:text-[24px] text-[#151b26] mb-2">{info.name}</h3>
+                  <p className="text-[14px] sm:text-[15px] text-[#606060] leading-relaxed mb-4">{info.body}</p>
 
-                  <div className="flex flex-wrap gap-1.5 mb-6">
+                  <div className="flex flex-wrap gap-1.5 mb-5 sm:mb-6">
                     {info.highlights.map((h, i) => (
                       <span
                         key={i}
@@ -836,13 +840,13 @@ function ToolboxDashboard() {
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteTarget(null)}
-                className="flex-1 rounded-full border border-[#e3dacc] bg-white py-2.5 text-[15px] font-medium text-[#151b26] hover:bg-[#efece4] transition-colors"
+                className="flex-1 rounded-full border border-[#e3dacc] bg-white py-3 sm:py-2.5 text-[15px] font-medium text-[#151b26] hover:bg-[#efece4] transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmDelete}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#c1441a] text-white py-2.5 text-[15px] font-medium hover:bg-[#a9390f] transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#c1441a] text-white py-3 sm:py-2.5 text-[15px] font-medium hover:bg-[#a9390f] transition-colors"
               >
                 <HiTrash className="w-4 h-4" />
                 <span>Delete</span>
@@ -854,30 +858,31 @@ function ToolboxDashboard() {
 
       {/* Create New Resume Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
           <div
             className="absolute inset-0 bg-[#151b26]/50 backdrop-blur-xs transition-opacity"
             onClick={() => setShowCreateModal(false)}
           />
-          <div className="relative bg-[#fbfaf6] rounded-[22px] shadow-2xl border border-[#e3dacc] w-full max-w-lg p-6 sm:p-8 z-10 max-h-[92vh] overflow-y-auto text-[#151b26]">
-            <div className="flex items-center justify-between pb-4 border-b border-[#e3dacc] mb-6">
+          <div role="dialog" aria-modal="true" aria-labelledby="create-resume-title" className="relative z-10 flex w-full max-w-lg max-h-[92dvh] flex-col overflow-hidden rounded-t-[22px] sm:rounded-[22px] border border-[#e3dacc] bg-[#fbfaf6] shadow-2xl text-[#151b26]">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#e3dacc] px-5 pt-5 pb-4 sm:px-8 sm:pt-8">
               <div>
                 <p className="home-mono text-[12px] uppercase tracking-[0.06em] text-[#c1441a]">
                   New Draft
                 </p>
-                <h2 className="home-serif text-[28px] sm:text-[32px] leading-tight text-[#151b26]">
+                <h2 id="create-resume-title" className="home-serif text-[26px] sm:text-[32px] leading-tight text-[#151b26]">
                   Create New Resume
                 </h2>
               </div>
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="w-8 h-8 flex items-center justify-center rounded-full border border-[#e3dacc] bg-white text-[#8a877f] hover:text-[#151b26] transition-colors"
+                aria-label="Close"
+                className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full border border-[#e3dacc] bg-white text-[#8a877f] hover:text-[#151b26] transition-colors"
               >
                 <HiXMark className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-6">
+            <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 py-5 sm:px-8 sm:py-6">
               {/* Resume Title Input */}
               <div>
                 <label className="block home-mono text-[12px] uppercase tracking-[0.06em] text-[#606060] mb-2">
@@ -889,7 +894,7 @@ function ToolboxDashboard() {
                   value={newResumeName}
                   onChange={(e) => setNewResumeName(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleCreateResume()}
-                  className="w-full px-4 py-2.5 text-[15px] bg-white border border-[#e3dacc] rounded-[10px] focus:outline-none focus:border-[#151b26] text-[#151b26] transition-all"
+                  className="w-full px-4 py-3 text-[16px] sm:text-[15px] bg-white border border-[#e3dacc] rounded-[10px] focus:outline-none focus:border-[#151b26] text-[#151b26] transition-all"
                   autoFocus
                 />
 
@@ -901,7 +906,7 @@ function ToolboxDashboard() {
                       key={suggestion}
                       type="button"
                       onClick={() => setNewResumeName(suggestion)}
-                      className="text-[12px] px-2.5 py-0.5 rounded-full bg-white hover:bg-[#efece4] text-[#606060] hover:text-[#151b26] border border-[#e3dacc] transition-colors"
+                      className="text-[12px] px-3 py-1.5 sm:px-2.5 sm:py-0.5 rounded-full bg-white hover:bg-[#efece4] text-[#606060] hover:text-[#151b26] border border-[#e3dacc] transition-colors"
                     >
                       {suggestion}
                     </button>
@@ -922,23 +927,23 @@ function ToolboxDashboard() {
                         key={key}
                         type="button"
                         onClick={() => setNewResumeTemplate(key as TemplateType)}
-                        className={`flex items-start gap-2.5 p-3.5 rounded-[12px] border text-left transition-all ${
+                        className={`relative flex flex-col sm:flex-row items-start gap-1.5 sm:gap-2.5 p-3 sm:p-3.5 rounded-[12px] border text-left transition-all ${
                           isSelected
                             ? 'border-[#151b26] bg-white ring-2 ring-[#151b26]/20'
                             : 'border-[#e3dacc] bg-[#fbfaf6] hover:bg-white hover:border-[#151b26]/40'
                         }`}
                       >
-                        <span className="text-2xl mt-0.5">{info.icon}</span>
-                        <div className="min-w-0 flex-1">
+                        <span className="text-xl sm:text-2xl sm:mt-0.5">{info.icon}</span>
+                        <div className="min-w-0 w-full sm:flex-1">
                           <div className="flex items-center justify-between">
-                            <span className="home-serif text-[18px] text-[#151b26] truncate">
+                            <span className="home-serif text-[17px] sm:text-[18px] text-[#151b26] sm:truncate">
                               {info.name}
                             </span>
                             {isSelected && (
-                              <HiCheck className="w-4 h-4 text-[#c1441a] shrink-0 ml-1" />
+                              <HiCheck className="max-sm:absolute max-sm:top-3 max-sm:right-3 w-4 h-4 text-[#c1441a] shrink-0 ml-1" />
                             )}
                           </div>
-                          <p className="text-[12px] text-[#8a877f] line-clamp-2 mt-0.5 leading-snug">
+                          <p className="max-sm:hidden text-[12px] text-[#8a877f] line-clamp-2 mt-0.5 leading-snug">
                             {info.body}
                           </p>
                         </div>
@@ -949,21 +954,22 @@ function ToolboxDashboard() {
               </div>
             </div>
 
-            <div className="flex gap-3 mt-8 pt-5 border-t border-[#e3dacc]">
+            <div className="flex shrink-0 gap-3 border-t border-[#e3dacc] px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:pb-8 sm:pt-5">
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="flex-1 rounded-full border border-[#e3dacc] bg-white py-2.5 text-[15px] font-medium text-[#151b26] hover:bg-[#efece4] transition-colors"
+                className="flex-1 rounded-full border border-[#e3dacc] bg-white py-3 sm:py-2.5 text-[15px] font-medium text-[#151b26] hover:bg-[#efece4] transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleCreateResume}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#c1441a] text-white py-2.5 text-[15px] font-medium hover:bg-[#a9390f] shadow-sm transition-all"
+                className="flex-[1.4] sm:flex-1 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#c1441a] text-white py-3 sm:py-2.5 text-[15px] font-medium hover:bg-[#a9390f] shadow-sm transition-all"
               >
                 <HiPencilSquare className="w-4 h-4" />
-                <span>Create & Open Editor</span>
+                <span className="sm:hidden">Create resume</span>
+                <span className="hidden sm:inline">Create & Open Editor</span>
               </button>
             </div>
           </div>

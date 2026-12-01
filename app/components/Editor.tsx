@@ -195,19 +195,19 @@ const Editor: React.FC = () => {
   return (
     <div className="h-full flex flex-col bg-gray-50">
       {/* Header */}
-      <div className="shrink-0 bg-white border-b border-gray-200 px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-800">{resume.title || 'Untitled Resume'}</h1>
-            <p className="text-sm text-gray-500 mt-1">
+      <div className="shrink-0 bg-white border-b border-gray-200 px-4 py-3 sm:px-6 sm:py-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-bold leading-tight text-gray-800 break-words">{resume.title || 'Untitled Resume'}</h1>
+            <p className="text-xs sm:text-sm text-gray-500 mt-0.5 sm:mt-1">
               Last updated: {new Date(resume.updatedAt).toLocaleDateString()}
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <span className="whitespace-nowrap px-2.5 py-0.5 sm:px-3 sm:py-1 bg-blue-100 text-blue-700 rounded-full text-xs sm:text-sm">
               {resume.template.charAt(0).toUpperCase() + resume.template.slice(1)} Template
             </span>
-            <span className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
+            <span className="whitespace-nowrap px-2.5 py-0.5 sm:px-3 sm:py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm">
               {orderedSections.length} Sections
             </span>
           </div>
@@ -215,7 +215,7 @@ const Editor: React.FC = () => {
       </div>
 
       {/* Sections - Scrollable */}
-      <div ref={sectionsRef} className="flex-1 overflow-y-auto p-6 space-y-6">
+      <div ref={sectionsRef} className="flex-1 overflow-y-auto p-3 pb-28 sm:p-6 md:pb-6 space-y-4 sm:space-y-6">
         {orderedSections.map((section) => {
           const sectionValidation = validationReport.sections[section];
           const hasErrors = sectionValidation && sectionValidation.errors.length > 0;
@@ -234,7 +234,7 @@ const Editor: React.FC = () => {
             >
               {/* Section Header */}
               <div
-                className={`px-5 py-3.5 flex items-center justify-between border-b border-gray-100 ${
+                className={`px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-3 border-b border-gray-100 ${
                   section === 'personalInfo' ? '' : 'cursor-pointer select-none'
                 }`}
                 onClick={() => {
@@ -244,26 +244,26 @@ const Editor: React.FC = () => {
                   setSectionCollapsed(section, willCollapse);
                 }}
               >
-                <div className="flex items-center gap-3">
-                  <div className="text-xl">{SECTION_ICONS[section] || '📌'}</div>
-                  <div>
-                    <div className="text-sm font-bold text-gray-800">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="shrink-0 text-xl">{SECTION_ICONS[section] || '📌'}</div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-gray-800 truncate">
                       {section === 'personalInfo'
                         ? 'Personal Information'
                         : section.replace(/([A-Z])/g, ' $1').replace(/^./, (str) => str.toUpperCase())}
                     </div>
-                    <div className="text-xs text-gray-400">
+                    <div className="hidden sm:block text-xs text-gray-400">
                       {SECTION_DESCRIPTIONS[section] || ''}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex shrink-0 items-center gap-2.5">
                   {/* Validation Status Pill */}
                   {hasErrors ? (
                     <span
                       title={sectionValidation.errors.map((e) => e.message).join('\n')}
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700 border border-red-200"
+                      className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700 border border-red-200"
                     >
                       <span>⚠️</span> {sectionValidation.errors.length}{' '}
                       {sectionValidation.errors.length === 1 ? 'error' : 'errors'}
@@ -271,19 +271,19 @@ const Editor: React.FC = () => {
                   ) : hasWarnings ? (
                     <span
                       title={sectionValidation.warnings.map((w) => w.message).join('\n')}
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 border border-amber-200"
+                      className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 border border-amber-200"
                     >
                       <span>⚡</span> {sectionValidation.warnings.length}{' '}
                       {sectionValidation.warnings.length === 1 ? 'tip' : 'tips'}
                     </span>
                   ) : isFilled ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap px-2 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200">
                       <span>✓</span> Complete
                     </span>
                   ) : null}
 
                   {section === 'personalInfo' ? (
-                    <span className="text-xs text-gray-400 font-medium">Required</span>
+                    <span className="hidden sm:inline text-xs text-gray-400 font-medium">Required</span>
                   ) : (
                     <svg
                       className={`w-4 h-4 text-gray-500 transform transition-transform ${
@@ -306,7 +306,7 @@ const Editor: React.FC = () => {
               </div>
 
               {/* Section Body (collapsible) */}
-              <div className={`${collapsed[section] ? 'hidden' : 'block'} p-5 sm:p-6 bg-white rounded-b-xl`}>
+              <div className={`${collapsed[section] ? 'hidden' : 'block'} p-4 sm:p-6 bg-white rounded-b-xl`}>
                 {renderSection(section)}
               </div>
             </div>

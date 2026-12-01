@@ -131,7 +131,7 @@ const PersonalInfoForm: React.FC<PersonalInfoFormProps> = ({ data }) => {
     <div className="space-y-6">
       {/* Contact Details Section */}
       <div>
-        <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3 pb-2 border-b border-gray-100">
           <div className="flex items-center gap-2">
             <span className="text-sm font-semibold text-gray-800">Contact Details</span>
             <span className="text-[11px] font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
@@ -224,7 +224,7 @@ const PersonalInfoForm: React.FC<PersonalInfoFormProps> = ({ data }) => {
 
       {/* Location Section */}
       <div>
-        <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3 pb-2 border-b border-gray-100">
           <span className="text-sm font-semibold text-gray-800">Location Details</span>
           {formData.city && formData.country && !formData.location && (
             <button
@@ -284,7 +284,7 @@ const PersonalInfoForm: React.FC<PersonalInfoFormProps> = ({ data }) => {
 
           {/* Location Header */}
           <div className="md:col-span-2">
-            <div className="flex items-center justify-between mb-1.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-1.5">
               <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700">
                 Location Display String
               </label>
@@ -309,7 +309,7 @@ const PersonalInfoForm: React.FC<PersonalInfoFormProps> = ({ data }) => {
 
       {/* Social & Portfolio Section */}
       <div>
-        <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3 pb-2 border-b border-gray-100">
           <span className="text-sm font-semibold text-gray-800">Online Profiles &amp; Portfolio</span>
           <span className="text-xs text-gray-400 font-medium">Include links for recruiter visibility</span>
         </div>

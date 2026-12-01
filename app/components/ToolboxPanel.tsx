@@ -130,8 +130,8 @@ const ToolboxPanel: React.FC<ToolboxPanelProps> = ({ width, isOpen, onToggle, hi
 
   return (
     <div
-      className={`relative h-full bg-white flex flex-col border-r border-gray-200 ${
-        isSidebar ? 'shadow-lg w-full' : 'shadow-sm'
+      className={`relative h-full bg-white flex flex-col ${
+        isSidebar ? 'border-r border-gray-200 shadow-lg w-full' : 'w-full'
       }`}
       style={width ? { width } : undefined}
     >
@@ -145,15 +145,6 @@ const ToolboxPanel: React.FC<ToolboxPanelProps> = ({ width, isOpen, onToggle, hi
         >
           {isOpen ? '◀' : '▶'}
         </button>
-      )}
-
-      {/* Collapsed state - show minimal UI */}
-      {isSidebar && !isOpen && (
-        <div className="flex flex-col items-center py-4 gap-4">
-          <div className="text-2xl rotate-90 whitespace-nowrap origin-center transform scale-75">
-            🔧
-          </div>
-        </div>
       )}
 
       {/* Collapsed state - show minimal UI */}
@@ -260,12 +251,12 @@ const ToolboxPanel: React.FC<ToolboxPanelProps> = ({ width, isOpen, onToggle, hi
                   key={section}
                   className="flex items-center justify-between p-2 sm:p-3 bg-gray-50 rounded-lg mb-1 sm:mb-2 cursor-move hover:bg-gray-100 transition-colors group"
                 >
-                  <div className="flex items-center gap-1.5 sm:gap-2">
+                  <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
                     <span className="text-sm sm:text-lg">{sectionIcon}</span>
                     <span className="text-xs sm:text-sm font-medium text-gray-700 truncate">{sectionLabel}</span>
                     {isCustomSection && <span className="px-1 py-0.5 text-xs bg-green-100 text-green-700 rounded hidden sm:inline">Custom</span>}
                   </div>
-                  <div className="flex items-center gap-0.5 sm:gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="flex shrink-0 items-center gap-0.5 sm:gap-1 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
@@ -275,8 +266,9 @@ const ToolboxPanel: React.FC<ToolboxPanelProps> = ({ width, isOpen, onToggle, hi
                           resetSection(section);
                         }
                       }}
-                      className="p-0.5 sm:p-1 text-gray-400 hover:text-yellow-600 text-xs sm:text-sm"
+                      className="grid h-9 w-9 place-items-center rounded-md md:h-auto md:w-auto md:p-1 text-gray-400 hover:text-yellow-600 text-sm"
                       title={isCustomSection ? 'Delete' : 'Reset'}
+                      aria-label={`${isCustomSection ? 'Delete' : 'Reset'} ${sectionLabel}`}
                     >
                       {isCustomSection ? '🗑️' : '🔄'}
                     </button>
@@ -286,8 +278,9 @@ const ToolboxPanel: React.FC<ToolboxPanelProps> = ({ width, isOpen, onToggle, hi
                           e.stopPropagation();
                           toggleSection(section, false);
                         }}
-                        className="p-0.5 sm:p-1 text-gray-400 hover:text-red-600 text-xs sm:text-sm"
+                        className="grid h-9 w-9 place-items-center rounded-md md:h-auto md:w-auto md:p-1 text-gray-400 hover:text-red-600 text-sm"
                         title="Remove"
+                        aria-label={`Remove ${sectionLabel}`}
                       >
                         ✕
                       </button>
@@ -298,8 +291,9 @@ const ToolboxPanel: React.FC<ToolboxPanelProps> = ({ width, isOpen, onToggle, hi
                           e.stopPropagation();
                           toggleSection(section, false);
                         }}
-                        className="p-0.5 sm:p-1 text-gray-400 hover:text-red-600 text-xs sm:text-sm"
+                        className="grid h-9 w-9 place-items-center rounded-md md:h-auto md:w-auto md:p-1 text-gray-400 hover:text-red-600 text-sm"
                         title="Hide"
+                        aria-label={`Hide ${sectionLabel}`}
                       >
                         👁️
                       </button>
